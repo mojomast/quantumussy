@@ -1,0 +1,41 @@
+[
+  {
+    "id": "trace-001",
+    "spans": [
+      {"service": "gateway", "operation": "GET /api", "duration_ms": 10},
+      {"service": "api", "operation": "auth", "duration_ms": 25},
+      {"service": "auth", "operation": "verify", "duration_ms": 15},
+      {"service": "users", "operation": "get_user", "duration_ms": 30}
+    ],
+    "throughput_ratio": 1.0,
+    "tags": []
+  },
+  {
+    "id": "trace-002",
+    "spans": [
+      {"service": "gateway", "operation": "GET /api", "duration_ms": 12},
+      {"service": "users", "operation": "get_user", "duration_ms": 35}
+    ],
+    "throughput_ratio": 0.9,
+    "tags": ["cache"]
+  },
+  {
+    "id": "trace-003",
+    "spans": [
+      {"service": "gateway", "operation": "POST /pay", "duration_ms": 15},
+      {"service": "api", "operation": "billing", "duration_ms": 20},
+      {"service": "payments", "operation": "charge", "duration_ms": 100}
+    ],
+    "throughput_ratio": 1.2,
+    "tags": ["stale_route_table"]
+  },
+  {
+    "id": "trace-004",
+    "spans": [
+      {"service": "edge", "operation": "GET /db", "duration_ms": 5},
+      {"service": "database", "operation": "query", "duration_ms": 200}
+    ],
+    "throughput_ratio": 2.0,
+    "tags": ["direct_db"]
+  }
+]
